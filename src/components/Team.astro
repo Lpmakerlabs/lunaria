@@ -1,0 +1,64 @@
+---
+import { teamMembers, teamMeta } from '../data/equipo';
+---
+
+<section id="equipo" class="bg-ivory py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-6 sm:px-8">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7">
+        <h2 class="font-display text-3xl font-semibold leading-tight text-forest sm:text-5xl">
+          {teamMeta.heading}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-base leading-relaxed text-ink-muted">
+          {teamMeta.lead}
+        </p>
+        <p class="mt-1.5 text-sm font-medium text-sage-ink">
+          {teamMeta.editableNote}
+        </p>
+      </div>
+    </div>
+
+    <!-- Horizontal Editorial Rows (varied layout rhythm vs Pack/Rules grids) -->
+    <div class="mt-10 space-y-4">
+      {
+        teamMembers.map((member, i) => (
+          <article
+            class="grid items-center gap-4 rounded-xl bg-ivory-warm p-6 sm:p-7 lg:grid-cols-12 lg:gap-8"
+            data-reveal
+            data-reveal-delay={String(i * 70)}
+          >
+            <div class="flex items-center gap-4 lg:col-span-4">
+              <div
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-forest font-display text-xl font-semibold text-ivory"
+                aria-hidden="true"
+              >
+                {member.monogram}
+              </div>
+              <div>
+                <h3 class="font-display text-2xl font-semibold leading-tight text-forest">
+                  {member.name}
+                </h3>
+                <p class="mt-0.5 text-sm font-semibold text-sage-ink">{member.area}</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-base font-semibold text-forest">{member.role}</p>
+              <p class="mt-1 text-base leading-relaxed text-ink-muted">
+                {member.bio}
+              </p>
+            </div>
+
+            <div class="lg:col-span-3 lg:text-right">
+              <p class="inline-block rounded-md bg-ivory px-3 py-2 text-sm font-medium text-forest">
+                {member.focus}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

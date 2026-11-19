@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import logoLight from '../assets/logo-lunaria-light.png';
+import { studio, withBase } from '../data/studio';
+---
+
+<section
+  id="inicio"
+  class="on-dark relative flex aspect-[16/10] min-h-[260px] w-full items-center overflow-hidden bg-forest-deep text-ivory md:aspect-video"
+>
+  <!-- Background 16:9 Video Layer -->
+  <div class="absolute inset-0 z-0">
+    <video
+      id="lunaria-hero-banner-video"
+      class="h-full w-full object-cover object-[54%_56%] md:object-contain"
+      src={withBase('/media/hero-banner.mp4?v=3')}
+      poster={withBase('/media/hero-banner-poster.webp?v=3')}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label="Video de banner: entrenamiento en Pilates Reformer, masajes terapéuticos y kinesiología en LUNARIA"
+    ></video>
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-deep/85 via-forest-deep/75 to-forest-deep/70 md:bg-[radial-gradient(ellipse_70%_62%_at_50%_50%,rgba(20,36,24,0.82)_0%,rgba(20,36,24,0.62)_55%,rgba(20,36,24,0.34)_100%)]"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-forest-deep/20 to-forest-deep/45"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Foreground Minimal Brand Entry: Centered Logo first, then LUNARIA -->
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+    <div class="flex flex-row items-center justify-center gap-4 sm:gap-7 md:gap-9 lg:gap-11">
+      <div class="hero-logo-reveal shrink-0">
+        <Image
+          src={logoLight}
+          alt="Logo oficial de LUNARIA"
+          width={240}
+          height={240}
+          class="h-20 w-20 object-contain sm:h-32 sm:w-32 md:h-40 md:w-40 lg:h-48 lg:w-48 xl:h-56 xl:w-56"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <h1
+        class="hero-title-reveal font-display text-[44px] font-semibold leading-[0.94] tracking-[0.06em] text-ivory sm:text-[72px] md:text-[88px] lg:text-[108px] xl:text-[128px]"
+      >
+        {studio.brandName}
+      </h1>
+    </div>
+  </div>
+</section>

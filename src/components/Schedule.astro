@@ -1,0 +1,150 @@
+---
+import { scheduleNote, weeklySchedule } from '../data/horarios';
+import { studio } from '../data/studio';
+---
+
+<section id="horarios" class="bg-ivory-warm py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-6 sm:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl font-semibold leading-tight text-forest sm:text-5xl">
+          Grilla semanal de horarios
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          <strong class="font-semibold text-sage-ink">{scheduleNote.badge}.</strong> {scheduleNote.description}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar horarios por turno">
+        <button
+          type="button"
+          data-shift-filter="all"
+          aria-pressed="true"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+        >
+          Todos los turnos
+        </button>
+        <button
+          type="button"
+          data-shift-filter="Mañana"
+          aria-pressed="false"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+        >
+          Mañana (08 a 11 hs)
+        </button>
+        <button
+          type="button"
+          data-shift-filter="Tarde"
+          aria-pressed="false"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+        >
+          Tarde (15 a 20 hs)
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Day Switcher -->
+    <div
+      class="mt-8 flex gap-1.5 overflow-x-auto pb-2 md:hidden"
+      role="tablist"
+      aria-label="Seleccionar día de la semana"
+    >
+      {
+        weeklySchedule.map((dayItem, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`day-tab-${dayItem.shortDay}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`day-panel-${dayItem.shortDay}`}
+            tabindex={index === 0 ? 0 : -1}
+            data-day-tab={dayItem.shortDay}
+            class="shrink-0 rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[selected=true]:bg-forest aria-[selected=true]:text-ivory aria-[selected=true]:hover:bg-forest-deep aria-[selected=false]:bg-ivory aria-[selected=false]:text-forest aria-[selected=false]:hover:bg-sage/40"
+          >
+            {dayItem.shortDay}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- 5-Column Timetable Grid -->
+    <div class="mt-4 grid gap-4 md:mt-10 md:grid-cols-2 lg:grid-cols-5">
+      {
+        weeklySchedule.map((dayItem, index) => (
+          <div
+            role="tabpanel"
+            id={`day-panel-${dayItem.shortDay}`}
+            aria-labelledby={`day-tab-${dayItem.shortDay}`}
+            data-day-panel={dayItem.shortDay}
+            data-reveal
+            data-reveal-delay={String(index * 50)}
+            class:list={[
+              'rounded-xl bg-ivory p-4 sm:p-5',
+              index === 0 ? 'block' : 'hidden md:block',
+            ]}
+          >
+            <div class="flex items-baseline justify-between border-b border-stone pb-2.5">
+              <h3 class="font-display text-2xl font-semibold text-forest">
+                {dayItem.day}
+              </h3>
+              <span data-day-count class="text-xs font-semibold text-ink-muted tabular-nums">
+                {dayItem.slots.length} {dayItem.slots.length === 1 ? 'turno' : 'turnos'}
+              </span>
+            </div>
+
+            <ul data-day-list class="mt-3.5 space-y-2">
+              {dayItem.slots.map((slot) => (
+                <li
+                  data-slot-period={slot.period}
+                  class:list={[
+                    'flex items-center justify-between gap-2 rounded-lg px-3 py-2',
+                    slot.period === 'Mañana' ? 'bg-ivory-warm' : 'bg-sage/35',
+                  ]}
+                >
+                  <span class="text-sm font-semibold text-forest-deep tabular-nums">
+                    {slot.time} hs
+                  </span>
+                  <span
+                    class:list={[
+                      'shrink-0 rounded px-2 py-0.5 text-xs font-semibold',
+                      slot.period === 'Mañana'
+                        ? 'bg-ivory text-sage-ink'
+                        : 'bg-forest text-ivory',
+                    ]}
+                  >
+                    {slot.period}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p
+              data-day-empty
+              class="mt-4 hidden rounded-lg bg-ivory-warm px-3.5 py-3 text-sm font-medium text-ink-muted"
+            >
+              Sin turnos en este bloque.
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-forest p-6 text-ivory sm:flex-row sm:items-center" data-reveal>
+      <div>
+        <p class="text-base font-semibold text-sage">
+          Turnos autogestionados o fijos en App Sigue Fit
+        </p>
+        <p class="mt-1 text-base text-ivory/90">
+          ¿Querés confirmar un horario puntual para empezar esta semana? Escribinos al WhatsApp único del estudio.
+        </p>
+      </div>
+      <a
+        href={studio.contact.whatsappConsultUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 rounded-md bg-sage px-4 py-2.5 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-deep"
+      >
+        Consultar disponibilidad
+      </a>
+    </div>
+  </div>
+</section>

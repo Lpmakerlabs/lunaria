@@ -1,0 +1,104 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '../styles/global.css';
+import { studio, withBase } from '../data/studio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${studio.fullName} | Pilates Reformer en Nueva Córdoba`,
+  description = studio.description,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(studio.siteUrl);
+const canonicalUrl = new URL(withBase('/'), siteOrigin).toString();
+const ogImageUrl = new URL(withBase('/og-image.jpg'), siteOrigin).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['ExerciseGym', 'HealthAndBeautyBusiness'],
+  name: studio.fullName,
+  alternateName: studio.brandName,
+  description: studio.description,
+  url: canonicalUrl,
+  image: ogImageUrl,
+  telephone: studio.contact.whatsappE164,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: studio.address.street,
+    addressLocality: `${studio.address.neighborhood}, ${studio.address.city}`,
+    addressRegion: studio.address.province,
+    postalCode: studio.address.postalCode,
+    addressCountry: studio.address.country,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: studio.contact.whatsappE164,
+    contactType: 'customer service',
+    availableLanguage: 'Spanish',
+    areaServed: 'Córdoba, Argentina',
+  },
+  sameAs: [studio.contact.instagramUrl, studio.contact.whatsappUrl],
+};
+---
+
+<!doctype html>
+<html lang={studio.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={studio.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={studio.locale} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LUNARIA — Pilates y Bienestar en Obispo Salguero 655, Nueva Córdoba"
+    />
+
+    <!-- Twitter / Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Local SEO Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-ivory text-ink antialiased selection:bg-sage/40 selection:text-forest-deep">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ivory"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <slot />
+
+    <script>
+      import '../scripts/lunaria-ui';
+    </script>
+  </body>
+</html>

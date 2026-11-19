@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #FAF9F6;
+  --color-ivory-warm: #F2EFE7;
+  --color-porcelain: #FFFFFF;
+  --color-sage: #8FCF75;
+  --color-sage-deep: #6BA85B;
+  --color-sage-ink: #244D2D;
+  --color-forest: #1E3524;
+  --color-forest-deep: #142418;
+  --color-ink: #1A1D1A;
+  --color-ink-muted: #354539;
+  --color-stone: #DFDCD2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-sage);
+  }
+}
+
+/* Organic wavy LED-mirror contours inspired by LUNARIA studio mirrors */
+.mirror-frame-organic {
+  border-radius: 44% 56% 52% 48% / 26% 30% 70% 74%;
+}
+
+.mirror-frame-soft {
+  border-radius: 38% 62% 46% 54% / 20% 24% 76% 80%;
+}
+
+.mirror-led-halo {
+  border: 2px solid rgba(143, 207, 117, 0.72);
+}
+
+.mirror-led-halo-dark {
+  border: 2px solid rgba(143, 207, 117, 0.85);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle section & control transitions (strictly <= 200ms, transform/opacity only) */
+.ui-transition {
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Progressive scroll-entrance animation (visible by default if JS off or reduced motion) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition-property: transform, opacity;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready [data-reveal="from-right"] {
+  transform: translateX(40px);
+}
+
+.js-ready [data-reveal="from-left"] {
+  transform: translateX(-40px);
+}
+
+.js-ready [data-reveal].is-visible,
+.js-ready [data-reveal="from-right"].is-visible,
+.js-ready [data-reveal="from-left"].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Philosophy section photo hover & motion */
+.philosophy-card-img {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosophy-photo-wrap:hover .philosophy-card-img {
+  transform: scale(1.04);
+}
+
+/* Hero entrance choreography: slower logo bloom first, then LUNARIA appears strictly after logo finishes */
+@keyframes hero-logo-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-title-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-logo-reveal {
+  animation: hero-logo-enter 1300ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+  will-change: transform, opacity;
+}
+
+.hero-title-reveal {
+  animation: hero-title-enter 950ms cubic-bezier(0.22, 1, 0.36, 1) 1500ms both;
+  will-change: transform, opacity;
+}
+
+/* Auto-scrolling Google reviews marquee */
+@keyframes reviews-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-track {
+  animation: reviews-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee:hover .reviews-track,
+.reviews-marquee:focus-within .reviews-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready [data-reveal],
+  .js-ready [data-reveal="from-right"],
+  .js-ready [data-reveal="from-left"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .philosophy-card-img,
+  .philosophy-photo-wrap:hover .philosophy-card-img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reviews-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-logo-reveal,
+  .hero-title-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-marquee-group] {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1.5rem;
+  }
+
+  [data-marquee-clone],
+  [data-marquee-fade] {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

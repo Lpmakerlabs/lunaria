@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import logoBadge from '../assets/logo-lunaria-badge.png';
+import { communitySection } from '../data/comunidad';
+import { studio } from '../data/studio';
+---
+
+<section id="comunidad" class="on-dark bg-forest py-16 text-ivory sm:py-24">
+  <div class="mx-auto max-w-6xl px-6 sm:px-8">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center" data-reveal>
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">
+          {communitySection.heading}
+        </h2>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ivory/90 sm:text-lg">
+          {communitySection.lead}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4 lg:col-span-4 lg:justify-end">
+        <Image
+          src={logoBadge}
+          alt="Sello circular verde salvia oficial de LUNARIA"
+          width={72}
+          height={72}
+          class="h-16 w-16 shrink-0 rounded-full object-contain"
+          loading="lazy"
+        />
+        <div>
+          <a
+            href={studio.contact.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-md bg-sage px-4 py-2 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-deep"
+          >
+            {communitySection.instagramCTA}
+          </a>
+          <p class="mt-1.5 text-[13px] text-ivory/85">
+            Destacadas: Pilates + Vino · Beneficios · Spotify
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        communitySection.moments.map((moment, i) => (
+          <article
+            data-reveal
+            data-reveal-delay={String(i * 75)}
+            class:list={[
+              'flex flex-col justify-between rounded-xl p-6 sm:p-7',
+              moment.highlight
+                ? 'bg-sage text-forest-deep'
+                : 'bg-forest-deep text-ivory',
+            ]}
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3
+                  class:list={[
+                    'font-display text-3xl font-semibold',
+                    moment.highlight ? 'text-forest-deep' : 'text-ivory',
+                  ]}
+                >
+                  {moment.title}
+                </h3>
+                {moment.highlight && (
+                  <svg
+                    class="h-6 w-6 shrink-0 text-forest-deep"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 21h8M12 15v6M6 3h12l-1.2 6.2A5 5 0 0 1 12 13a5 5 0 0 1-4.8-3.8L6 3z" />
+                  </svg>
+                )}
+              </div>
+
+              <p
+                class:list={[
+                  'mt-1 text-sm font-semibold',
+                  moment.highlight ? 'text-forest-deep' : 'text-sage',
+                ]}
+              >
+                {moment.tag}
+              </p>
+
+              <p
+                class:list={[
+                  'mt-3 text-base leading-relaxed',
+                  moment.highlight ? 'text-forest-deep/95' : 'text-ivory/90',
+                ]}
+              >
+                {moment.description}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <blockquote class="mt-10 border-l-4 border-sage pl-5 font-display text-2xl italic text-ivory sm:text-3xl" data-reveal>
+      {communitySection.quote}
+    </blockquote>
+  </div>
+</section>
