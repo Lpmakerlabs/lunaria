@@ -20,7 +20,7 @@ import { studio } from '../data/studio';
           type="button"
           data-shift-filter="all"
           aria-pressed="true"
-          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:border aria-[pressed=true]:border-forest-deep/20 aria-[pressed=true]:bg-sage aria-[pressed=true]:text-forest-deep aria-[pressed=true]:hover:bg-sage-hover aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
         >
           Todos los turnos
         </button>
@@ -28,7 +28,7 @@ import { studio } from '../data/studio';
           type="button"
           data-shift-filter="Mañana"
           aria-pressed="false"
-          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:border aria-[pressed=true]:border-forest-deep/20 aria-[pressed=true]:bg-sage aria-[pressed=true]:text-forest-deep aria-[pressed=true]:hover:bg-sage-hover aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
         >
           Mañana (08 a 11 hs)
         </button>
@@ -36,7 +36,7 @@ import { studio } from '../data/studio';
           type="button"
           data-shift-filter="Tarde"
           aria-pressed="false"
-          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:bg-forest aria-[pressed=true]:text-ivory aria-[pressed=true]:hover:bg-forest-deep aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
+          class="rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[pressed=true]:border aria-[pressed=true]:border-forest-deep/20 aria-[pressed=true]:bg-sage aria-[pressed=true]:text-forest-deep aria-[pressed=true]:hover:bg-sage-hover aria-[pressed=false]:bg-ivory aria-[pressed=false]:text-forest aria-[pressed=false]:hover:bg-sage/40"
         >
           Tarde (15 a 20 hs)
         </button>
@@ -59,7 +59,7 @@ import { studio } from '../data/studio';
             aria-controls={`day-panel-${dayItem.shortDay}`}
             tabindex={index === 0 ? 0 : -1}
             data-day-tab={dayItem.shortDay}
-            class="shrink-0 rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[selected=true]:bg-forest aria-[selected=true]:text-ivory aria-[selected=true]:hover:bg-forest-deep aria-[selected=false]:bg-ivory aria-[selected=false]:text-forest aria-[selected=false]:hover:bg-sage/40"
+            class="shrink-0 rounded-md px-3.5 py-2 text-sm font-semibold ui-transition aria-[selected=true]:border aria-[selected=true]:border-forest-deep/20 aria-[selected=true]:bg-sage aria-[selected=true]:text-forest-deep aria-[selected=true]:hover:bg-sage-hover aria-[selected=false]:bg-ivory aria-[selected=false]:text-forest aria-[selected=false]:hover:bg-sage/40"
           >
             {dayItem.shortDay}
           </button>
@@ -98,7 +98,7 @@ import { studio } from '../data/studio';
                   data-slot-period={slot.period}
                   class:list={[
                     'flex items-center justify-between gap-2 rounded-lg px-3 py-2',
-                    slot.period === 'Mañana' ? 'bg-ivory-warm' : 'bg-sage/35',
+                    slot.period === 'Mañana' ? 'bg-ivory-warm' : 'bg-sage/22',
                   ]}
                 >
                   <span class="text-sm font-semibold text-forest-deep tabular-nums">
@@ -109,7 +109,7 @@ import { studio } from '../data/studio';
                       'shrink-0 rounded px-2 py-0.5 text-xs font-semibold',
                       slot.period === 'Mañana'
                         ? 'bg-ivory text-sage-ink'
-                        : 'bg-forest text-ivory',
+                        : 'border border-forest-deep/20 bg-sage text-forest-deep',
                     ]}
                   >
                     {slot.period}
@@ -128,12 +128,12 @@ import { studio } from '../data/studio';
       }
     </div>
 
-    <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-forest p-6 text-ivory sm:flex-row sm:items-center" data-reveal>
+    <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-sage-deep/45 bg-ivory p-6 text-ink sm:flex-row sm:items-center" data-reveal>
       <div>
-        <p class="text-base font-semibold text-sage">
+        <p class="text-base font-semibold text-forest">
           Turnos autogestionados o fijos en App Sigue Fit
         </p>
-        <p class="mt-1 text-base text-ivory/90">
+        <p class="mt-1 text-base text-ink-muted">
           ¿Querés confirmar un horario puntual para empezar esta semana? Escribinos al WhatsApp único del estudio.
         </p>
       </div>
@@ -141,7 +141,7 @@ import { studio } from '../data/studio';
         href={studio.contact.whatsappConsultUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="shrink-0 rounded-md bg-sage px-4 py-2.5 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-deep"
+        class="shrink-0 rounded-md border border-forest-deep/20 bg-sage px-4 py-2.5 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-hover"
       >
         Consultar disponibilidad
       </a>

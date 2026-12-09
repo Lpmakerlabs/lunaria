@@ -383,6 +383,23 @@ function initLunariaUI(): void {
         dialog.close();
       }
     });
+
+    const modalTabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-modal-tab]'));
+    const modalPanels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-modal-panel]'));
+    if (modalTabs.length > 0 && modalPanels.length > 0) {
+      modalTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.modalTab;
+          if (!target) return;
+          modalTabs.forEach((btn) => {
+            btn.setAttribute('aria-selected', btn === tab ? 'true' : 'false');
+          });
+          modalPanels.forEach((panel) => {
+            panel.hidden = panel.dataset.modalPanel !== target;
+          });
+        });
+      });
+    }
   });
 }
 

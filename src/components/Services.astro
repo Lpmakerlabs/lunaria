@@ -1,67 +1,98 @@
 ---
 import { Image } from 'astro:assets';
 import imgPilates from '../assets/services/pilates-reformer.jpg';
+import imgTpa from '../assets/frames/frame-core-control.jpg';
+import imgStretching from '../assets/frames/frame-mobility-stretching.jpg';
+import imgKinesiopilates from '../assets/frames/frame-control-breathing.jpg';
 import imgRehabilitacion from '../assets/services/rehabilitacion-kinesiologica.jpg';
 import imgMasajes from '../assets/services/masajes.jpg';
-import { services, type ServiceFrameKey } from '../data/servicios';
+import { serviceGroups, type ServiceFrameKey } from '../data/servicios';
 
 const photoMap: Record<ServiceFrameKey, ImageMetadata> = {
   pilates: imgPilates,
+  tpa: imgTpa,
+  stretching: imgStretching,
+  kinesiopilates: imgKinesiopilates,
   rehabilitacion: imgRehabilitacion,
   masajes: imgMasajes,
 };
+
+const allServices = serviceGroups.flatMap((g) => g.services);
 ---
 
-<section id="servicios" class="bg-ivory py-16 sm:py-24">
+<section id="servicios" class="bg-ivory py-14 sm:py-24">
   <div class="mx-auto max-w-6xl px-6 sm:px-8">
-    <div data-reveal>
+    <div class="max-w-2xl" data-reveal>
       <h2 class="font-display text-3xl font-semibold leading-tight text-forest sm:text-5xl">
         Servicios del estudio
       </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Clases en sala, kinesiología particular y estética dermatofuncional en un mismo espacio. Elegí un servicio para ver el detalle.
+      </p>
     </div>
 
-    <div class="mt-10 grid items-stretch gap-8 md:grid-cols-3">
-      {
-        services.map((service, i) => (
-          <article
-            class="overflow-hidden rounded-xl bg-ivory-warm ui-transition"
+    {
+      serviceGroups.map((group, gIdx) => (
+        <div class:list={[gIdx === 0 ? 'mt-7 md:mt-9' : 'mt-9 md:mt-12']}>
+          <div
+            class="mb-4 border-b border-stone pb-2.5 md:mb-7 md:pb-3"
             data-reveal
-            data-reveal-delay={String(i * 60)}
           >
-            <button
-              type="button"
-              data-service-open={service.id}
-              aria-haspopup="dialog"
-              aria-controls={`service-modal-${service.id}`}
-              class="group flex h-full w-full cursor-pointer flex-col text-left focus-visible:outline-offset-[-2px]"
-            >
-              <div class="aspect-square w-full overflow-hidden bg-forest/5">
-                <Image
-                  src={photoMap[service.frameKey]}
-                  alt={service.frameAlt}
-                  widths={[420, 720]}
-                  sizes="(max-width: 767px) 92vw, 360px"
-                  class="h-full w-full object-cover object-center ui-transition group-hover:scale-[1.03]"
-                  loading="lazy"
-                />
-              </div>
-              <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                <h3 class="font-display text-2xl font-semibold leading-snug text-forest">
-                  {service.title}
-                </h3>
-                <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-sage-ink">
-                  Ver detalle &rarr;
-                </span>
-              </div>
-            </button>
-          </article>
-        ))
-      }
-    </div>
+            <h3 class="font-display text-2xl font-semibold text-forest sm:text-3xl">
+              {group.title}
+            </h3>
+          </div>
+
+          <div class="service-compact-grid">
+            {
+              group.services.map((service, i) => (
+                <article
+                  class="overflow-hidden rounded-xl bg-ivory-warm ui-transition"
+                  data-reveal
+                  data-reveal-delay={String(i * 60)}
+                >
+                  <button
+                    type="button"
+                    data-service-open={service.id}
+                    aria-haspopup="dialog"
+                    aria-controls={`service-modal-${service.id}`}
+                    class="group service-compact-trigger focus-visible:outline-offset-[-2px]"
+                  >
+                    <div class="service-compact-media">
+                      <Image
+                        src={photoMap[service.frameKey]}
+                        alt={service.frameAlt}
+                        widths={[420, 720]}
+                        sizes="(max-width: 767px) 112px, 360px"
+                        class="h-full w-full object-cover object-center ui-transition group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="service-compact-body">
+                      <div>
+                        <h4 class="font-display text-[21px] font-semibold leading-[1.15] text-forest md:text-2xl md:leading-snug">
+                          {service.title}
+                        </h4>
+                        <p class="mt-1 text-[13px] leading-snug text-ink-muted md:mt-2 md:text-sm">
+                          {service.cardSubtitle}
+                        </p>
+                      </div>
+                      <span class="mt-2.5 inline-flex self-start items-center justify-center rounded-md border border-forest-deep/20 bg-sage px-3.5 py-2 text-[13px] font-semibold tracking-wide text-forest-deep ui-transition group-hover:bg-sage-hover group-focus-visible:bg-sage-hover md:mt-4">
+                        Ver detalle
+                      </span>
+                    </div>
+                  </button>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      ))
+    }
   </div>
 
   {
-    services.map((service) => (
+    allServices.map((service) => (
       <dialog
         id={`service-modal-${service.id}`}
         data-service-modal={service.id}
@@ -74,7 +105,7 @@ const photoMap: Record<ServiceFrameKey, ImageMetadata> = {
               id={`service-modal-title-${service.id}`}
               class="font-display text-3xl font-semibold leading-tight text-forest sm:text-4xl"
             >
-              {service.title}
+              {service.modalTitle}
             </h3>
             <button
               type="button"
@@ -106,38 +137,60 @@ const photoMap: Record<ServiceFrameKey, ImageMetadata> = {
             </div>
 
             <div class="md:col-span-7">
-              {service.modalities ? (
-                <div class="space-y-6">
-                  {service.modalities.map((mod, mIdx) => (
-                    <div class:list={[mIdx > 0 ? 'border-t border-stone pt-6' : '']}>
-                      <h4 class="font-display text-2xl font-semibold text-forest">
-                        {mod.title}
+              {service.tabGroups ? (
+                <div>
+                  <div
+                    class="mb-5 flex flex-wrap gap-2"
+                    role="tablist"
+                    aria-label="Subáreas de Dermatofuncional"
+                  >
+                    {service.tabGroups.map((tab, tIdx) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={tIdx === 0 ? 'true' : 'false'}
+                        data-modal-tab={`${service.id}-${tab.key}`}
+                        class="cursor-pointer rounded-md border border-stone bg-ivory-warm px-3 py-2 text-[13px] font-semibold text-forest ui-transition hover:border-forest aria-[selected=true]:border-forest-deep/20 aria-[selected=true]:bg-sage aria-[selected=true]:text-forest-deep"
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {service.tabGroups.map((tab, tIdx) => (
+                    <div
+                      data-modal-panel={`${service.id}-${tab.key}`}
+                      hidden={tIdx !== 0}
+                    >
+                      <p class="text-sm font-semibold text-sage-ink">{tab.tag}</p>
+                      <h4 class="mt-1 font-display text-2xl font-semibold text-forest">
+                        {tab.title}
                       </h4>
-                      <p class="mt-0.5 text-sm font-semibold text-sage-ink">
-                        {mod.subtitle}
-                      </p>
-                      <p class="mt-2.5 text-base leading-relaxed text-ink-muted">
-                        {mod.summary}
-                      </p>
-                      <ul class="mt-3 space-y-1.5 text-sm text-ink">
-                        {mod.details.map((item) => (
-                          <li class="flex items-start gap-2.5">
-                            <span
-                              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-deep"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
+                      {tab.summary && (
+                        <p class="mt-2 text-base leading-relaxed text-ink-muted">
+                          {tab.summary}
+                        </p>
+                      )}
+                      <div class="mt-4 grid gap-2.5">
+                        {tab.items.map((item) => (
+                          <div class="rounded-lg border border-stone bg-ivory-warm px-4 py-3">
+                            <h5 class="text-[15px] font-semibold text-forest">
+                              {item.title}
+                            </h5>
+                            <p class="mt-1 text-[13.5px] leading-snug text-ink-muted">
+                              {item.description}
+                            </p>
+                          </div>
                         ))}
-                      </ul>
-                      <div class="mt-4">
+                      </div>
+                      <div class="mt-6">
                         <a
-                          href={mod.ctaHref}
+                          href={tab.ctaHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center rounded-md bg-forest px-4 py-2.5 text-sm font-semibold text-ivory ui-transition hover:bg-forest-deep"
+                          class="inline-flex items-center rounded-md border border-forest-deep/20 bg-sage px-5 py-2.5 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-hover"
                         >
-                          {mod.ctaLabel}
+                          {tab.ctaLabel}
                         </a>
                       </div>
                     </div>
@@ -152,6 +205,11 @@ const photoMap: Record<ServiceFrameKey, ImageMetadata> = {
                     <p class="mt-3 text-base leading-relaxed text-ink-muted">
                       {service.summary}
                     </p>
+                  )}
+                  {service.particularNote && (
+                    <div class="mt-3.5 border-l-3 border-sage-ink bg-ivory-warm px-3.5 py-2.5 text-sm font-semibold text-forest">
+                      {service.particularNote}
+                    </div>
                   )}
                   {service.details && (
                     <ul class="mt-4 space-y-2 text-sm text-ink">
@@ -172,7 +230,7 @@ const photoMap: Record<ServiceFrameKey, ImageMetadata> = {
                         href={service.ctaHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center rounded-md bg-forest px-5 py-2.5 text-sm font-semibold text-ivory ui-transition hover:bg-forest-deep"
+                        class="inline-flex items-center rounded-md border border-forest-deep/20 bg-sage px-5 py-2.5 text-sm font-semibold text-forest-deep ui-transition hover:bg-sage-hover"
                       >
                         {service.ctaLabel}
                       </a>
