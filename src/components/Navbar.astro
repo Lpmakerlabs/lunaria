@@ -12,7 +12,7 @@ import { studio } from '../data/studio';
     <a
       href="#inicio"
       class="flex items-center gap-3.5 rounded-md py-1 pr-2 ui-transition hover:opacity-85 lg:gap-4"
-      aria-label="LUNARIA — Pilates y Bienestar, ir al inicio"
+      aria-label={`${studio.fullName}, ir al inicio`}
     >
       <Image
         src={logoCutout}
@@ -27,7 +27,7 @@ import { studio } from '../data/studio';
           {studio.brandName}
         </span>
         <span class="mt-0.5 text-[13px] font-medium text-ink-muted lg:text-[15px]">
-          Pilates y Bienestar
+          Centro de Bienestar
         </span>
       </div>
     </a>

@@ -1,6 +1,6 @@
 export const studio = {
   brandName: 'LUNARIA',
-  fullName: 'LUNARIA — Pilates y Bienestar',
+  fullName: 'LUNARIA — Centro de Bienestar',
   tagline: 'Pilates Reformer, Stretching, Kinesiología y Bienestar en Nueva Córdoba',
   description:
     'Estudio de Pilates Reformer con cupos reducidos, Kinesiopilates, Rehabilitación Kinesiológica y Dermatofuncional en Av. Poeta Lugones 340 · Piso 4, Nueva Córdoba.',

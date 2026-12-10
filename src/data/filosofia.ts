@@ -2,47 +2,19 @@ import { withBase } from './studio';
 
 export interface VideoPillar {
   title: string;
-  principle: string;
-  description: string;
-}
-
-export interface WhyLunariaItem {
-  id: string;
-  icon: 'stretching' | 'control' | 'moment';
-  title: string;
+  principle?: string;
   description: string;
 }
 
 export const whyLunaria = {
   heading: '¿Por qué elegir LUNARIA?',
-  intro:
-    'En LUNARIA, nuestra misión es acompañarte para que te muevas mejor, te sientas más fuerte y disfrutes el proceso en cada sesión.',
+  paragraphs: [
+    'Nuestro objetivo es brindar un espacio de movimiento y bienestar que promueva la salud, la calidad de vida y el cuidado integral de las personas, a través de actividades y propuestas personalizadas, acompañadas por profesionales capacitados.',
+    'Buscamos que cada persona encuentre en Lunaria un lugar donde conectar con su cuerpo, desarrollar sus capacidades, mejorar su bienestar y sentirse acompañada en cada etapa de su vida.',
+  ],
   imageAlt:
     'Alumnas de LUNARIA en práctica de control, respiración y postura sobre camas Reformer frente a los espejos orgánicos retroiluminados del estudio.',
   ctaLabel: 'Contacto',
-  reasons: [
-    {
-      id: 'pilates-stretching',
-      icon: 'stretching',
-      title: 'PILATES & STRETCHING',
-      description:
-        'Combinamos Pilates y Stretching porque se complementan: el Pilates enseña a moverte con consciencia y control, mientras que el stretching amplía tu flexibilidad y rango de movilidad.',
-    },
-    {
-      id: 'calidad-control',
-      icon: 'control',
-      title: 'CALIDAD Y CONTROL',
-      description:
-        'No se trata de cantidad ni de hacer más fuerza, sino de tiempo, paciencia y concentración para aprender a activar músculos que quizás nunca habías usado conscientemente.',
-    },
-    {
-      id: 'momento-para-vos',
-      icon: 'moment',
-      title: 'UN MOMENTO PARA VOS',
-      description:
-        'Moverte, respirar y conectar con tu cuerpo en cupos reducidos con acompañamiento cercano. Regalarte este ratito puede cambiarte el resto del día.',
-    },
-  ] satisfies WhyLunariaItem[],
 };
 
 export const videoSection = {
@@ -66,19 +38,9 @@ export const videoSection = {
         'Moverte, respirar y conectar con tu cuerpo en cada transición. Un momento de pausa activa puede cambiarte el resto del día.',
     },
     {
-      title: 'Movilidad',
-      principle: 'Pilates & Stretching',
+      title: 'Movimiento',
       description:
         'Cuanto mayor es tu amplitud de movimiento, más posibilidades tenés de desarrollar fuerza real, postura y bienestar cotidiano.',
     },
   ] satisfies VideoPillar[],
 };
-
-export const wallPrinciples = [
-  'Concentración',
-  'Control',
-  'Centro',
-  'Precisión',
-  'Respiración',
-  'Fluidez',
-];
