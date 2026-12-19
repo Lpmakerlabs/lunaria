@@ -11,31 +11,20 @@ export interface ServiceSubcard {
   description: string;
 }
 
-export interface ServiceTabGroup {
-  key: string;
-  label: string;
-  tag: string;
-  title: string;
-  summary?: string;
-  items: ServiceSubcard[];
-  ctaLabel: string;
-  ctaHref: string;
-}
-
 export interface StudioService {
   id: string;
   title: string;
   cardSubtitle: string;
   modalTitle: string;
-  frameKey: ServiceFrameKey;
+  frameKey?: ServiceFrameKey;
   frameAlt: string;
   tag?: string;
   summary?: string;
   particularNote?: string;
+  items?: ServiceSubcard[];
   details?: string[];
   ctaLabel?: string;
   ctaHref?: string;
-  tabGroups?: ServiceTabGroup[];
 }
 
 export interface ServiceGroup {
@@ -46,8 +35,8 @@ export interface ServiceGroup {
 
 export const serviceGroups: ServiceGroup[] = [
   {
-    key: 'movimiento',
-    title: 'Movimiento & Postura',
+    key: 'clases-grupales',
+    title: 'Clases grupales',
     services: [
       {
         id: 'pilates-reformer',
@@ -93,7 +82,7 @@ export const serviceGroups: ServiceGroup[] = [
         cardSubtitle: 'Flexibilidad postural',
         modalTitle: 'Stretching',
         frameKey: 'stretching',
-        frameAlt: 'Sesión de Stretching y movilidad articular en LUNARIA.',
+        frameAlt: 'Sesión de Stretching y flexibilidad postural en LUNARIA.',
         tag: 'Flexibilidad, elongación y movilidad articular',
         summary:
           'Sesiones guiadas enfocadas en ganar amplitud articular, soltar tensiones acumuladas y recuperar elasticidad muscular.',
@@ -108,8 +97,117 @@ export const serviceGroups: ServiceGroup[] = [
     ],
   },
   {
-    key: 'kinesiologia',
-    title: 'Kinesiología & Dermatofuncional',
+    key: 'dermatofuncional',
+    title: 'Kinesiología Dermatofuncional',
+    services: [
+      {
+        id: 'tratamientos-faciales',
+        title: 'Tratamientos faciales',
+        cardSubtitle: 'Limpieza profunda · Peeling · Dermaplaning',
+        modalTitle: 'Tratamientos faciales',
+        frameAlt: 'Espacio reservado para foto de tratamientos faciales en LUNARIA.',
+        tag: 'Kinesiología Dermatofuncional',
+        items: [
+          {
+            title: 'Limpieza facial profunda',
+            description:
+              'Higiene profunda orientada a remover impurezas, desobstruir poros y devolver frescura a la piel.',
+          },
+          {
+            title: 'Limpieza facial + peeling químico',
+            description:
+              'Renovación celular controlada para unificar textura, atenuar manchas y aportar luminosidad.',
+          },
+          {
+            title: 'Limpieza facial + microneedling',
+            description:
+              'Estimulación dérmica mediante micropunciones para favorecer la síntesis de colágeno y firmeza.',
+          },
+          {
+            title: 'Limpieza facial + exosomas',
+            description:
+              'Protocolo regenerativo avanzado enfocado en potenciar la reparación y calidad de la piel.',
+          },
+          {
+            title: 'Limpieza facial + dermaplaning',
+            description:
+              'Exfoliación física superficial que suaviza la textura cutánea y mejora la absorción de activos.',
+          },
+        ],
+        ctaLabel: 'Consultar tratamiento',
+        ctaHref:
+          'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20por%20Tratamientos%20faciales.',
+      },
+      {
+        id: 'tratamientos-corporales',
+        title: 'Tratamientos corporales',
+        cardSubtitle: 'Drenaje linfático manual · Presoterapia',
+        modalTitle: 'Tratamientos corporales',
+        frameKey: 'rehabilitacion',
+        frameAlt: 'Tratamientos corporales en camilla en LUNARIA.',
+        tag: 'Kinesiología Dermatofuncional · Bienestar circulatorio',
+        summary:
+          'Abordajes orientados a estimular el retorno venoso y linfático, aliviar pesadez y acompañar la recuperación tisular.',
+        items: [
+          {
+            title: 'Drenaje linfático manual',
+            description:
+              'Maniobras suaves y rítmicas que acompañan el sistema linfático para reducir retención e inflamación.',
+          },
+          {
+            title: 'Presoterapia',
+            description:
+              'Compresión secuencial controlada ideal para activar la circulación y descansar piernas cansadas.',
+          },
+        ],
+        ctaLabel: 'Consultar tratamiento',
+        ctaHref:
+          'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20por%20Tratamientos%20corporales.',
+      },
+    ],
+  },
+  {
+    key: 'masajes',
+    title: 'Masajes',
+    services: [
+      {
+        id: 'masaje-cuerpo-completo',
+        title: 'Cuerpo completo',
+        cardSubtitle: 'Masajes descontracturantes',
+        modalTitle: 'Masaje · Cuerpo completo',
+        frameKey: 'masajes',
+        frameAlt: 'Masajes descontracturantes de cuerpo completo en LUNARIA.',
+        tag: 'Masajes descontracturantes · Terapia manual en camilla',
+        summary:
+          'Descarga integral de cuello, espalda, brazos y miembros inferiores en una sesión continua enfocada en liberar contracturas y aliviar la sobrecarga muscular.',
+        details: [
+          'Opción de complementar con ventosas para descompresión miofascial',
+        ],
+        ctaLabel: 'Reservar sesión',
+        ctaHref:
+          'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20horarios%20para%20Masaje%20de%20cuerpo%20completo.',
+      },
+      {
+        id: 'masaje-espalda',
+        title: 'Espalda',
+        cardSubtitle: 'Masajes descontracturantes',
+        modalTitle: 'Masaje · Espalda',
+        frameAlt: 'Espacio reservado para foto de masajes de espalda en LUNARIA.',
+        tag: 'Masajes descontracturantes · Terapia manual en camilla',
+        summary:
+          'Abordaje localizado de zona cervical, dorsal y lumbar para liberar rigidez acumulada y aliviar la tensión cotidiana.',
+        details: [
+          'Opción de complementar con ventosas para descompresión miofascial',
+        ],
+        ctaLabel: 'Reservar sesión',
+        ctaHref:
+          'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20horarios%20para%20Masaje%20de%20espalda.',
+      },
+    ],
+  },
+  {
+    key: 'kinesiopilates',
+    title: 'Kinesiopilates',
     services: [
       {
         id: 'kinesiopilates',
@@ -129,125 +227,6 @@ export const serviceGroups: ServiceGroup[] = [
         ctaLabel: 'Consultar Kinesiopilates',
         ctaHref:
           'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quiero%20consultar%20por%20Kinesiopilates%20individual.',
-      },
-      {
-        id: 'rehabilitacion-kinesiologica',
-        title: 'Rehabilitación Kinesiológica',
-        cardSubtitle: 'Atención particular · Sin obras sociales',
-        modalTitle: 'Rehabilitación Kinesiológica',
-        frameKey: 'rehabilitacion',
-        frameAlt:
-          'Profesional realizando tratamiento de rehabilitación kinesiológica y liberación miofascial en camilla.',
-        tag: 'Tratamientos personalizados · Turno previo',
-        summary:
-          'Tratamientos personalizados para la recuperación de lesiones, mejorar la movilidad y prevenir recaídas, con acompañamiento profesional en cada etapa de tu recuperación.',
-        particularNote: 'Atención de manera particular · No se trabaja con obras sociales.',
-        details: [
-          'Evaluación inicial del cuadro clínico y movilidad articular',
-          'Integración progresiva de ejercicios asistidos en el estudio',
-          'Acompañamiento profesional en cada etapa de tu recuperación',
-        ],
-        ctaLabel: 'Solicitar turno',
-        ctaHref:
-          'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20por%20Rehabilitaci%C3%B3n%20Kinesiol%C3%B3gica.',
-      },
-      {
-        id: 'dermatofuncional',
-        title: 'Dermatofuncional',
-        cardSubtitle: 'Masajes · Faciales · Corporales',
-        modalTitle: 'Dermatofuncional',
-        frameKey: 'masajes',
-        frameAlt:
-          'Terapia manual dermatofuncional, masajes y tratamientos faciales y corporales en sala tranquila.',
-        tabGroups: [
-          {
-            key: 'masajes',
-            label: 'Masajes descontracturantes',
-            tag: 'Terapia manual en camilla',
-            title: 'Masajes descontracturantes',
-            summary:
-              'Sesiones enfocadas en liberar contracturas, aliviar la sobrecarga muscular y mejorar tu bienestar.',
-            items: [
-              {
-                title: 'Cuerpo completo',
-                description:
-                  'Descarga integral de cuello, espalda, brazos y miembros inferiores en una sesión continua.',
-              },
-              {
-                title: 'Espalda',
-                description:
-                  'Abordaje localizado de zona cervical, dorsal y lumbar para liberar rigidez acumulada.',
-              },
-              {
-                title: 'Ventosas',
-                description:
-                  'Descompresión miofascial con copas orientada a estimular la circulación local y soltar tensiones.',
-              },
-            ],
-            ctaLabel: 'Reservar sesión',
-            ctaHref:
-              'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20horarios%20para%20Masajes%20descontracturantes.',
-          },
-          {
-            key: 'faciales',
-            label: 'Tratamientos faciales',
-            tag: 'Protocolos faciales · Dermatofuncional',
-            title: 'Tratamientos faciales',
-            items: [
-              {
-                title: 'Limpieza facial profunda',
-                description:
-                  'Higiene profunda orientada a remover impurezas, desobstruir poros y devolver frescura a la piel.',
-              },
-              {
-                title: 'Limpieza facial + peeling químico',
-                description:
-                  'Renovación celular controlada para unificar textura, atenuar manchas y aportar luminosidad.',
-              },
-              {
-                title: 'Limpieza facial + microneedling',
-                description:
-                  'Estimulación dérmica mediante micropunciones para favorecer la síntesis de colágeno y firmeza.',
-              },
-              {
-                title: 'Limpieza facial + exosomas',
-                description:
-                  'Protocolo regenerativo avanzado enfocado en potenciar la reparación y calidad de la piel.',
-              },
-              {
-                title: 'Limpieza facial + dermaplaning',
-                description:
-                  'Exfoliación física superficial que suaviza la textura cutánea y mejora la absorción de activos.',
-              },
-            ],
-            ctaLabel: 'Consultar tratamiento',
-            ctaHref:
-              'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20por%20Tratamientos%20faciales.',
-          },
-          {
-            key: 'corporales',
-            label: 'Tratamientos corporales',
-            tag: 'Bienestar circulatorio y descarga corporal',
-            title: 'Tratamientos corporales',
-            summary:
-              'Abordajes orientados a estimular el retorno venoso y linfático, aliviar pesadez y acompañar la recuperación tisular.',
-            items: [
-              {
-                title: 'Drenaje linfático manual',
-                description:
-                  'Maniobras suaves y rítmicas que acompañan el sistema linfático para reducir retención e inflamación.',
-              },
-              {
-                title: 'Presoterapia',
-                description:
-                  'Compresión secuencial controlada ideal para activar la circulación y descansar piernas cansadas.',
-              },
-            ],
-            ctaLabel: 'Consultar tratamiento',
-            ctaHref:
-              'https://wa.me/5493518578170?text=Hola%20LUNARIA%2C%20quisiera%20consultar%20por%20Tratamientos%20corporales.',
-          },
-        ],
       },
     ],
   },
