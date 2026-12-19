@@ -71,8 +71,8 @@ export const serviceGroups: ServiceGroup[] = [
       },
       {
         id: 'tpa',
-        title: 'TPA · Terapia Postural Activa',
-        cardSubtitle: 'Control postural y alineación',
+        title: 'TPA',
+        cardSubtitle: 'Terapia postural activa',
         modalTitle: 'TPA · Terapia Postural Activa',
         frameKey: 'tpa',
         frameAlt: 'Práctica de Terapia Postural Activa en sala LUNARIA.',
@@ -90,7 +90,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: 'stretching',
         title: 'Stretching',
-        cardSubtitle: 'Elongación y movilidad articular',
+        cardSubtitle: 'Flexibilidad postural',
         modalTitle: 'Stretching',
         frameKey: 'stretching',
         frameAlt: 'Sesión de Stretching y movilidad articular en LUNARIA.',
