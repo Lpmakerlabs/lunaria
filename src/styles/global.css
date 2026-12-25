@@ -247,50 +247,35 @@
     gap: 0;
   }
 
-  .service-compact-grid--2 {
+  .service-compact-grid--2,
+  .service-compact-grid--1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
 
-  .service-compact-grid--2 .service-compact-trigger {
+  .service-compact-grid--2 .service-compact-trigger,
+  .service-compact-grid--1 .service-compact-trigger {
     flex-direction: row;
   }
 
-  .service-compact-grid--2 .service-compact-media {
+  .service-compact-grid--2 .service-compact-media,
+  .service-compact-grid--1 .service-compact-media {
     width: 205px;
     aspect-ratio: 1 / 1;
     min-height: 205px;
   }
 
-  .service-compact-grid--2 .service-compact-media--placeholder {
+  .service-compact-grid--2 .service-compact-media--placeholder,
+  .service-compact-grid--1 .service-compact-media--placeholder {
     border-bottom: 0;
     border-right: 1px solid var(--color-stone);
   }
 
-  .service-compact-grid--2 .service-compact-body {
+  .service-compact-grid--2 .service-compact-body,
+  .service-compact-grid--1 .service-compact-body {
     justify-content: center;
     gap: 0.55rem;
     padding: 1.5rem 1.75rem;
-  }
-
-  .service-compact-grid--1 {
-    grid-template-columns: minmax(0, 680px);
-  }
-
-  .service-compact-grid--1 .service-compact-trigger {
-    flex-direction: row;
-  }
-
-  .service-compact-grid--1 .service-compact-media {
-    width: 260px;
-    aspect-ratio: 4 / 3.4;
-    min-height: 220px;
-  }
-
-  .service-compact-grid--1 .service-compact-body {
-    justify-content: center;
-    gap: 0.65rem;
-    padding: 1.75rem 2rem;
   }
 }
 
