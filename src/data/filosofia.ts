@@ -2,7 +2,6 @@ import { withBase } from './studio';
 
 export interface VideoPillar {
   title: string;
-  principle?: string;
   description: string;
 }
 
@@ -27,13 +26,11 @@ export const videoSection = {
   pillars: [
     {
       title: 'Control',
-      principle: 'Concentración · Precisión',
       description:
         'No se trata de hacer más fuerza ni más cantidad, sino de aprender a activar músculos que quizás nunca habías usado conscientemente.',
     },
     {
       title: 'Respiración',
-      principle: 'Centro · Fluidez',
       description:
         'Moverte, respirar y conectar con tu cuerpo en cada transición. Un momento de pausa activa puede cambiarte el resto del día.',
     },
